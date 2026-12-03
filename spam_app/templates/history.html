@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Your history</h1>
+{% if not rows %}<p>No emails classified yet. <a href="{{ url_for('index') }}">Classify your first email</a>.</p>{% else %}
+<table><tr><th>Subject</th><th>Risk</th><th>Result</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.subject or "(no subject)" }}<div class="muted">{{ r.created_at }}</div></td>
+<td class="{{ band(r.risk) }}">{{ r.risk }}</td><td>{{ r.label }}{% set n = (r.phishing|fromjson).findings|length %}{% if n %}<div class="muted">{{ n }} phishing signal{{ "s" if n != 1 }}</div>{% endif %}</td>
+<td>{% if r.correct_label %}<span class="muted">Reported as {{ r.correct_label }}</span>{% else %}
+<form method="post" action="{{ url_for('feedback', cid=r.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Report wrong result</button></form>{% endif %}</td></tr>{% endfor %}</table>{% endif %}
+{% endblock %}

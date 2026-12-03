@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>Dashboard</h1>
+{% if not s.n %}<p>Nothing to show yet. <a href="{{ url_for('index') }}">Classify an email</a> to start your statistics.</p>{% else %}
+<div class="stats">
+<div class="panel"><div class="score">{{ s.n }}</div>emails checked</div>
+<div class="panel"><div class="score high">{{ s.spam }}</div>flagged as spam ({{ (100 * s.spam / s.n)|round(0)|int }}%)</div>
+<div class="panel"><div class="score">{{ s.avg_risk|round(1) }}</div>average risk score</div>
+<div class="panel"><div class="score">{{ s.corrected }}</div>corrections reported</div></div>
+<div class="panel"><h2>Last 14 active days</h2>
+{% for d in daily %}<div class="bar"><span class="muted" style="width:6.5rem">{{ d.d }}</span>
+<div style="width:{{ 100 * d.n / top * 0.7 }}%" title="{{ d.spam }} spam of {{ d.n }}"></div><span>{{ d.spam }} spam / {{ d.n }}</span></div>{% endfor %}</div>{% endif %}
+{% endblock %}

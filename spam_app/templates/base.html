@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spam Email Classifier</title>
+<style>
+:root{--ink:#1b2430;--muted:#5b6675;--canvas:#eef1f4;--panel:#fff;--line:#d5dbe3;
+--low:#1f7a5a;--mid:#b7791f;--high:#c6392f}
+@media (prefers-color-scheme:dark){:root{--ink:#e6ebf1;--muted:#9aa6b6;--canvas:#141a22;--panel:#1c242f;--line:#2f3a48;
+--low:#4cc39a;--mid:#e0a94a;--high:#ee7a70}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+h1,h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;line-height:1.2}
+header{display:flex;gap:1.25rem;align-items:center;padding:.9rem 1.5rem;border-bottom:1px solid var(--line);background:var(--panel)}
+header strong{font-family:Georgia,serif;font-size:1.15rem;margin-right:auto}
+a{color:inherit}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+main{max-width:46rem;margin:2rem auto;padding:0 1.25rem}
+label{display:block;margin:1rem 0 .25rem;font-weight:600}
+input,textarea{width:100%;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit;font:inherit}
+textarea{min-height:11rem}
+button{padding:.65rem 1.2rem;margin-top:1rem;border:0;border-radius:6px;background:var(--ink);color:var(--canvas);font:inherit;font-weight:600;cursor:pointer}
+button.link{background:none;color:var(--muted);padding:0;margin:0;font-weight:400;text-decoration:underline}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.flash{padding:.7rem 1rem;border-left:4px solid var(--mid);background:var(--panel);margin-bottom:1rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem;margin-top:1.5rem}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:.6rem 0}
+.meter i{display:block;height:100%}
+.low{color:var(--low)}.mid{color:var(--mid)}.high{color:var(--high)}
+.meter .low{background:var(--low)}.meter .mid{background:var(--mid)}.meter .high{background:var(--high)}
+.score{font:600 3rem/1 Georgia,serif}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem}
+.bar{display:flex;align-items:center;gap:.6rem;margin:.3rem 0}.bar div{height:18px;background:var(--high);border-radius:3px;min-width:2px}
+.bar div.ok{background:var(--low)}
+</style></head><body>
+<header><strong>Spam Email Classifier</strong>
+{% if user %}<nav><a href="{{ url_for('index') }}">Classify</a> &nbsp; <a href="{{ url_for('history') }}">History</a> &nbsp; <a href="{{ url_for('dashboard') }}">Dashboard</a></nav>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Log out ({{ user }})</button></form>{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>
